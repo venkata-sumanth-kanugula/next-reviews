@@ -14,11 +14,11 @@ const config: Config = {
       //     "conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))",
       // },
       fontFamily: {
-        sans: ['var(--font-exo2)', 'sans-serif'],
-        orbitron: ['var(--font-orbitron)', 'sans-serif'],
+        sans: ["var(--font-exo2)", "sans-serif"],
+        orbitron: ["var(--font-orbitron)", "sans-serif"],
       },
     },
   },
-  plugins: [],
+  plugins: [require("@tailwindcss/typography")],
 };
 export default config;

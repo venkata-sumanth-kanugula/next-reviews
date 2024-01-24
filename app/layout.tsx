@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Exo_2, Orbitron } from "next/font/google";
 import "./globals.css";
-import NavbarComponent from "@/components/Navbar.component";
+import NavbarComponent from "../components/Navbar.component";
 
 const exo2 = Exo_2({ subsets: ["latin"], variable: "--font-exo2" });
 const orbitron = Orbitron({ subsets: ["latin"], variable: "--font-orbitron" });
@@ -19,11 +19,11 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${exo2.variable} ${orbitron.variable}`}>
       <body className="bg-orange-50 flex flex-col px-4 py-2">
-        <header>
+        <header className="mb-2">
           <NavbarComponent />
         </header>
         <main>{children}</main>
-        <footer className="border-t text-xs text-center py-3 text-slate-500">
+        <footer className="border-t text-xs text-center py-3 mt-2 text-slate-500">
           Game data and images courtesy of{" "}
           <a
             href="https://rawg.io/"
