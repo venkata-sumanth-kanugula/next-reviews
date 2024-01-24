@@ -1,27 +1,34 @@
 import HeadingComponent from "@/components/Heading.component";
+import { GetReview, GetSlugs } from "@/lib/reviews";
+import { GetStaticPaths } from "next";
+import { GenerateParamsResults } from "next/dist/build/utils";
 import Image from "next/image";
-import React from "react";
-import { readFile } from "node:fs/promises";
-import { marked } from "marked";
+
+export const generateStaticParams = async () => {
+  const slugs = await GetSlugs();
+  return slugs.map((slug) => ({ review: slug }));
+};
 
 const ReviewPage = async (props: { params: { review: string } }) => {
-  console.log(props, "[props]");
+  const response = await GetReview(props.params.review);
 
-  const md = await readFile(`./contents/reviews/stardew-valley.md`, "utf-8");
-  const text = marked(md);
   return (
     <div>
-      <div className="bg-white border rounded w-80 hover:shadow-xl">
+      <div className="">
+        <HeadingComponent>{response.title}</HeadingComponent>
+        <p className="italic pb-2">{response.date}</p>
         <Image
-          src={`/assets/${props.params.review}.jpg`}
-          alt=""
-          width={320}
-          height={"180"}
-          className="rounded-t"
+          src={response.image}
+          alt={response.title}
+          width={640}
+          height={360}
+          className="rounded mb-2"
         />
-        <HeadingComponent>{props.params.review}</HeadingComponent>
+        <article
+          dangerouslySetInnerHTML={{ __html: response.body }}
+          className="prose prose-slate max-w-screen-sm"
+        />
       </div>
-      <div dangerouslySetInnerHTML={{ __html: text }} />
     </div>
   );
 };
