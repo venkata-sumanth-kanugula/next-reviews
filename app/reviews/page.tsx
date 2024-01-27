@@ -10,7 +10,7 @@ const ReviewsPage = async () => {
     <div>
       <HeadingComponent>{"Reviews"}</HeadingComponent>
       <ul className="flex gap-3 flex-wrap">
-        {reviews.map((review, index) => (
+        {reviews.map((review: any, index: number) => (
           <li
             key={index}
             className="bg-white border rounded w-80 hover:shadow-xl"
@@ -21,10 +21,13 @@ const ReviewsPage = async () => {
                 alt=""
                 width={320}
                 height={180}
-                className="rounded-t"
+                className="rounded-t border"
                 loading="lazy"
               />
-              <h2 className="text-center py-1">{review.title}</h2>
+              <div className="text-center sm:text-left px-2 py-1">
+                <h2 className="font-semibold font-orbitron">{review.title}</h2>
+                <p className="hidden pt-1 sm:block">{review.subtitle}</p>
+              </div>
             </Link>
           </li>
         ))}
