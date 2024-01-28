@@ -1,29 +1,21 @@
 import Link from "next/link";
 import React from "react";
+import NavLinkComponent from "./NavLink.component";
 
 const NavbarComponent = () => {
   return (
     <nav>
       <ul className="flex gap-4">
         <li className="font-bold font-orbitron text-2xl text-orange-800">
-          <Link href={"/"}>{"Indie Gamer"}</Link>
+          <NavLinkComponent href={"/"}>{"Indie Gamer"}</NavLinkComponent>
         </li>
-        <li className="ml-auto">
-          <Link
-            className="text-orange-800 hover:underline text-xl"
-            href={"/reviews"}
-          >
-            {"Reviews"}
-          </Link>
+        <li className="ml-auto text-xl">
+          <NavLinkComponent href={"/reviews"}>{"Reviews"}</NavLinkComponent>
         </li>
-        <li>
-          <Link
-            className="text-orange-800 hover:underline text-xl"
-            href={"/about"}
-            prefetch={false}
-          >
+        <li className="text-xl">
+          <NavLinkComponent href={"/about"} prefetch={false}>
             {"About"}
-          </Link>
+          </NavLinkComponent>
         </li>
       </ul>
     </nav>

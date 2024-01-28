@@ -5,7 +5,7 @@ import Link from "next/link";
 import React from "react";
 
 const IndexPage = async () => {
-  const reviews = await GetReviews(3);
+  const { reviews } = await GetReviews(3);
   return (
     <div>
       <HeadingComponent>Indie Gamer</HeadingComponent>
