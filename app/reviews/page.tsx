@@ -1,14 +1,38 @@
 import HeadingComponent from "@/components/Heading.component";
+import PaginationBar from "@/components/PaginationBar.component";
 import { GetReviews } from "@/lib/reviews";
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
 
-const ReviewsPage = async () => {
-  const reviews = await GetReviews();
+interface IReviewsPageProps {
+  searchParams: { page?: string };
+}
+
+const PAGE_SIZE = 4;
+
+const parsePageParams = (paramsValue: string | undefined): number => {
+  if (paramsValue) {
+    const page = parseInt(paramsValue);
+    if (isFinite(page) && page > 0) {
+      return page;
+    }
+  }
+  return 1;
+};
+
+const ReviewsPage = async ({ searchParams }: IReviewsPageProps) => {
+  const page = parsePageParams(searchParams.page);
+  const { reviews, pageCount } = await GetReviews(PAGE_SIZE, page);
   return (
     <div>
       <HeadingComponent>{"Reviews"}</HeadingComponent>
+      {/* <div className="flex gap-3 pb-3">
+        <Link href={`/reviews?page=${page - 1}`}>&lt;</Link>
+        <span>{`Page ${page}`}</span>
+        <Link href={`/reviews?page=${page + 1}`}>&gt;</Link>
+      </div> */}
+      <PaginationBar page={page} href={"/reviews"} pageCount={pageCount} />
       <ul className="flex gap-3 flex-wrap">
         {reviews.map((review: any, index: number) => (
           <li

@@ -4,6 +4,7 @@ import { readFile, readdir } from "node:fs/promises";
 import qs from "qs";
 
 let CMS_URL = "http://localhost:1337";
+export const CACHE_TAG_REVIEWS = "reviews"
 
 export interface IReview {
     slug: string;
@@ -17,9 +18,19 @@ export interface IFullReview extends IReview {
     body: string | any;
 }
 
+export interface IPaginatedReviews {
+    pageCount: number;
+    reviews: IReview[];
+}
+
 const FetchReviews = async (parameters: any) => {
     const url = `${CMS_URL}/api/reviews?${qs.stringify(parameters, { encodeValuesOnly: true })}`;
-    const response = await fetch(url, { next: { revalidate: 30 } });
+    const response = await fetch(url, {
+        next: {
+            revalidate: 30,
+            tags: [CACHE_TAG_REVIEWS]
+        }
+    });
     if (!response.ok) {
         throw new Error(`CMS returned ${response.status} for ${url}`);
     }
@@ -52,18 +63,18 @@ export const GetReview = async (slug: string): Promise<IFullReview | null> => {
     }
 };
 
-export const GetReviews = async (count?: number): Promise<IReview[]> => {
-    const { data } = await FetchReviews({
+export const GetReviews = async (count?: number, page?: number): Promise<IPaginatedReviews> => {
+    const { data, meta } = await FetchReviews({
         fields: ["slug", "title", "subtitle", "publishedAt"],
         populate: { image: { fields: ["url"] } },
-        pagination: { pageSize: count || 100 },
+        pagination: { pageSize: count || 100, page },
         sort: ["publishedAt:desc"],
     })
     let reviews: any = [];
     data.map((item: any) => {
         reviews.push(ToReview(item))
     })
-    return reviews;
+    return { reviews, pageCount: meta.pagination.pageCount };
 }
 
 export const GetSlugs = async (): Promise<string[]> => {
@@ -76,7 +87,7 @@ export const GetSlugs = async (): Promise<string[]> => {
 
 
 export const GetFeaturedReviewForMd = async () => {
-    const reviews = await GetReviews();
+    const { reviews } = await GetReviews();
     return reviews[0];
 }
 
