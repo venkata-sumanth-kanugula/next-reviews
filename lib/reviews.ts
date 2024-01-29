@@ -80,6 +80,7 @@ export const GetReviews = async (count?: number, page?: number): Promise<IPagina
 export const GetSlugs = async (): Promise<string[]> => {
     const { data } = await FetchReviews({
         fields: ["slug"],
+        sort: ['publishedAt:desc'],
         pagination: { pageSize: 100 },
     })
     return data.map(({ attributes }: any) => attributes.slug);

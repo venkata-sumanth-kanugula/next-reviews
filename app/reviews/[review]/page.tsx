@@ -3,10 +3,10 @@ import { GetReview, GetSlugs } from "@/lib/reviews";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 
-// export const generateStaticParams = async () => {
-//   const slugs = await GetSlugs();
-//   return slugs.map((slug: any) => ({ review: slug }));
-// };
+export const generateStaticParams = async () => {
+  const slugs = await GetSlugs();
+  return slugs.map((slug: any) => ({ review: slug }));
+};
 
 const ReviewPage = async (props: { params: { review: string } }) => {
   const response = await GetReview(props.params.review);
