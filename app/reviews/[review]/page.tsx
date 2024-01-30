@@ -1,15 +1,36 @@
 import HeadingComponent from "@/components/Heading.component";
 import { GetReview, GetSlugs } from "@/lib/reviews";
+import { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 
-export const generateStaticParams = async () => {
-  const slugs = await GetSlugs();
-  return slugs.map((slug: any) => ({ review: slug }));
-};
+interface IReviewPageParams {
+  review: string;
+}
 
-const ReviewPage = async (props: { params: { review: string } }) => {
-  const response = await GetReview(props.params.review);
+interface IReviewPageProps {
+  params: IReviewPageParams;
+}
+
+// export const generateStaticParams = async (): Promise<IReviewPageParams[]> => {
+//   const slugs = await GetSlugs();
+//   return slugs.map((slug: any) => ({ review: slug }));
+// };
+
+export async function generateMetadata({
+  params: { review },
+}: IReviewPageProps): Promise<Metadata> {
+  const response = await GetReview(review);
+  if (!response) {
+    notFound();
+  }
+  return {
+    title: response.title,
+  };
+}
+
+const ReviewPage = async ({ params }: { params: IReviewPageParams }) => {
+  const response = await GetReview(params.review);
   if (!response) {
     notFound();
   }
