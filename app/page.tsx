@@ -6,6 +6,11 @@ import React from "react";
 
 const IndexPage = async () => {
   const { reviews } = await GetReviews(3);
+  console.log(
+    "[HomePage] rendering",
+    reviews.map((each) => each.slug).join(", ")
+  );
+
   return (
     <div>
       <HeadingComponent>Indie Gamer</HeadingComponent>

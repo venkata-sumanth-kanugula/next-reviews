@@ -27,7 +27,6 @@ const FetchReviews = async (parameters: any) => {
     const url = `${CMS_URL}/api/reviews?${qs.stringify(parameters, { encodeValuesOnly: true })}`;
     const response = await fetch(url, {
         next: {
-            revalidate: 30,
             tags: [CACHE_TAG_REVIEWS]
         }
     });
